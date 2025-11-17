@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from 'react';
 export default function WhatYouWillFind() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -19,6 +20,22 @@ export default function WhatYouWillFind() {
     }
 
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const scripts = containerRef.current?.querySelectorAll('script');
+    if (scripts) {
+      scripts.forEach((script) => {
+        const newScript = document.createElement('script');
+        if (script.src) {
+          newScript.src = script.src;
+          newScript.async = script.async;
+        } else {
+          newScript.textContent = script.textContent;
+        }
+        document.head.appendChild(newScript);
+      });
+    }
   }, []);
 
   return (
@@ -40,31 +57,38 @@ export default function WhatYouWillFind() {
         </div>
 
         <div
+          ref={containerRef}
           className={`relative max-w-4xl mx-auto transform transition-all duration-1000 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
-              >
-          <div className="relative aspect-video rounded-3xl overflow-hidden border border-amber-400/30 shadow-2xl shadow-amber-400/20 bg-gradient-to-br from-blue-900/80 via-blue-900/60 to-purple-900/70">
-            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
-
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="flex flex-col items-center text-center text-white px-8">
-                <div className="w-20 h-20 rounded-full border border-amber-300/60 bg-amber-300/10 backdrop-blur-md flex items-center justify-center mb-6">
-                  <svg className="w-10 h-10 text-amber-200" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-
-                <p className="text-2xl font-semibold mb-2">Vídeo da Área de Membros</p>
-                <p className="text-gray-200 max-w-xl">
-                  Insira aqui o embed do seu vídeo ou player para mostrar como funciona a experiência por dentro.
-                </p>
+        >
+          <div className="relative w-full rounded-3xl overflow-hidden border border-amber-400/30 shadow-2xl shadow-amber-400/20">
+            <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js", s.async=!0,document.head.appendChild(s); </script>
+            <div id="ifr_691a83de111bbf801ae85edb_wrapper" style={{ margin: '0 auto', width: '100%' }}>
+              <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }} id="ifr_691a83de111bbf801ae85edb_aspect">
+                <iframe
+                  frameBorder="0"
+                  allowFullScreen
+                  src="about:blank"
+                  id="ifr_691a83de111bbf801ae85edb"
+                  style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                  referrerPolicy="origin"
+                  onLoad={function() {
+                    this.onload = null;
+                    this.src = 'https://scripts.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/players/691a83de111bbf801ae85edb/v4/embed.html' + (location.search || '?') + '&vl=' + encodeURIComponent(location.href);
+                  }}
+                ></iframe>
               </div>
-        </div>
-
-            <div className="absolute left-6 bottom-6 bg-amber-400/10 border border-amber-300/30 text-amber-100 uppercase tracking-[0.3em] text-xs px-5 py-2 rounded-full">
-              Espaço reservado
             </div>
+            <link rel="preload" href="https://scripts.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/players/691a83de111bbf801ae85edb/v4/embed.html" />
+            <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+            <link rel="preload" href="https://scripts.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/players/691a83de111bbf801ae85edb/v4/player.js" as="script" />
+            <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script" />
+            <link rel="preload" href="https://cdn.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/691a83c9ab454535ff35b161/main.m3u8" as="fetch" />
+            <link rel="dns-prefetch" href="https://cdn.converteai.net" />
+            <link rel="dns-prefetch" href="https://scripts.converteai.net" />
+            <link rel="dns-prefetch" href="https://images.converteai.net" />
+            <link rel="dns-prefetch" href="https://api.vturb.com.br" />
           </div>
         </div>
       </div>

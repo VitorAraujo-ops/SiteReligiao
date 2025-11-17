@@ -23,7 +23,7 @@ export default function FinalCTA() {
   }, []);
 
   const handleCTAClick = () => {
-    alert('Obrigado pelo interesse! Em breve você será redirecionado para a página de inscrição.');
+    window.location.href = 'https://lastlink.com/p/CE167D9AC/checkout-payment/';
   };
 
   return (

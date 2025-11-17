@@ -9,10 +9,7 @@ export default function HeroSection() {
   }, []);
 
   const handleCTAClick = () => {
-    const finalCTA = document.getElementById('final-cta');
-    if (finalCTA) {
-      finalCTA.scrollIntoView({ behavior: 'smooth' });
-    }
+    window.location.href = 'https://lastlink.com/p/CE167D9AC/checkout-payment/';
   };
 
   return (
