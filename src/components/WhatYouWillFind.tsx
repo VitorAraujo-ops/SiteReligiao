@@ -23,19 +23,53 @@ export default function WhatYouWillFind() {
   }, []);
 
   useEffect(() => {
-    const scripts = containerRef.current?.querySelectorAll('script');
-    if (scripts) {
-      scripts.forEach((script) => {
-        const newScript = document.createElement('script');
-        if (script.src) {
-          newScript.src = script.src;
-          newScript.async = script.async;
-        } else {
-          newScript.textContent = script.textContent;
-        }
-        document.head.appendChild(newScript);
-      });
-    }
+    const script = document.createElement('script');
+    script.src = 'https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js';
+    script.async = true;
+    document.head.appendChild(script);
+
+    const link1 = document.createElement('link');
+    link1.rel = 'preload';
+    link1.href = 'https://scripts.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/players/691a83de111bbf801ae85edb/v4/embed.html';
+    document.head.appendChild(link1);
+
+    const link2 = document.createElement('link');
+    link2.rel = 'preload';
+    link2.href = 'https://scripts.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/players/691a83de111bbf801ae85edb/v4/player.js';
+    link2.as = 'script';
+    document.head.appendChild(link2);
+
+    const link3 = document.createElement('link');
+    link3.rel = 'preload';
+    link3.href = 'https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js';
+    link3.as = 'script';
+    document.head.appendChild(link3);
+
+    const link4 = document.createElement('link');
+    link4.rel = 'preload';
+    link4.href = 'https://cdn.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/691a83c9ab454535ff35b161/main.m3u8';
+    link4.as = 'fetch';
+    document.head.appendChild(link4);
+
+    const link5 = document.createElement('link');
+    link5.rel = 'dns-prefetch';
+    link5.href = 'https://cdn.converteai.net';
+    document.head.appendChild(link5);
+
+    const link6 = document.createElement('link');
+    link6.rel = 'dns-prefetch';
+    link6.href = 'https://scripts.converteai.net';
+    document.head.appendChild(link6);
+
+    const link7 = document.createElement('link');
+    link7.rel = 'dns-prefetch';
+    link7.href = 'https://images.converteai.net';
+    document.head.appendChild(link7);
+
+    const link8 = document.createElement('link');
+    link8.rel = 'dns-prefetch';
+    link8.href = 'https://api.vturb.com.br';
+    document.head.appendChild(link8);
   }, []);
 
   return (
@@ -63,7 +97,6 @@ export default function WhatYouWillFind() {
           }`}
         >
           <div className="relative w-full rounded-3xl overflow-hidden border border-amber-400/30 shadow-2xl shadow-amber-400/20">
-            <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js", s.async=!0,document.head.appendChild(s); </script>
             <div id="ifr_691a83de111bbf801ae85edb_wrapper" style={{ margin: '0 auto', width: '100%' }}>
               <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }} id="ifr_691a83de111bbf801ae85edb_aspect">
                 <iframe
@@ -80,15 +113,6 @@ export default function WhatYouWillFind() {
                 ></iframe>
               </div>
             </div>
-            <link rel="preload" href="https://scripts.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/players/691a83de111bbf801ae85edb/v4/embed.html" />
-            <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
-            <link rel="preload" href="https://scripts.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/players/691a83de111bbf801ae85edb/v4/player.js" as="script" />
-            <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script" />
-            <link rel="preload" href="https://cdn.converteai.net/4481e09a-c968-4d46-b654-bbfe14652bb0/691a83c9ab454535ff35b161/main.m3u8" as="fetch" />
-            <link rel="dns-prefetch" href="https://cdn.converteai.net" />
-            <link rel="dns-prefetch" href="https://scripts.converteai.net" />
-            <link rel="dns-prefetch" href="https://images.converteai.net" />
-            <link rel="dns-prefetch" href="https://api.vturb.com.br" />
           </div>
         </div>
       </div>
